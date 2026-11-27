@@ -1,0 +1,7 @@
+<?php
+require_once __DIR__.'/../includes/auth.php';require_admin();if($_SERVER['REQUEST_METHOD']!=='POST'){redirect('/admin/products.php');}csrf_check();$pid=(int)($_POST['product_id']??0);$qty=max(1,min(100,(int)($_POST['quantity']??1)));$q=db()->prepare("SELECT id FROM products WHERE id=? AND status='active'");$q->execute([$pid]);if(!$q->fetch())exit('Invalid product');$codes=[];
+for($i=0;$i<$qty;$i++){$token=bin2hex(random_bytes(24));$hash=hash('sha256',$token);$ins=db()->prepare("INSERT INTO qr_codes(product_id,token_hash,status) VALUES(?,?,'unused')");$ins->execute([$pid,$hash]);$codes[]=$token;}
+audit(current_user()['id'],'qr_generated','product='.$pid.' count='.$qty);layout_header('Generated QR codes');?>
+<h2>Generated QR labels</h2><p class="text-secondary">Print these labels and attach one unique code to each product box. Save the codes securely; only their hashes are stored in the database.</p>
+<div class="row g-3"><?php foreach($codes as $i=>$token):?><div class="col-md-4"><div class="card p-3 text-center"><div class="qrbox"><div class="qr" data-token="<?=e($token)?>"></div></div><div class="small text-break mt-2"><?=e($token)?></div><button class="btn btn-sm btn-outline-light mt-2" onclick="window.print()">Print label</button></div></div><?php endforeach;?></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script>document.querySelectorAll('.qr').forEach(el=>new QRCode(el,{text:el.dataset.token,width:160,height:160}));</script><?php layout_footer();?>
