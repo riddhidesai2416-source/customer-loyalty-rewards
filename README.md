@@ -36,5 +36,34 @@ A Core PHP + MySQL college project demonstrating product QR verification, one-ti
 ## Important limitations / security review required
 This is a functional college-project starter, not a production-certified rewards platform. Before public deployment add login rate limiting, password-change flow, admin account provisioning, secure HTTPS cookie configuration, full account status controls, product batch UI, QR disable/expiry UI, stronger authorization and audit coverage, image upload validation, email verification, and automated concurrency/security tests. The initial admin setup uses a temporary demo password and must be removed immediately after setup. CDN libraries require internet access. Camera scanning requires localhost or HTTPS.
 
+## Project Screenshots
+
+### Home Page
+![Home Page](ScreenShot/Home_page.png)
+
+### Registration Page
+![Registration Page](ScreenShot/Registration_page.png)
+
+### Admin Login Page
+![Admin Login Page](ScreenShot/Admin_page.png)
+
+### Admin Dashboard
+![Admin Dashboard](ScreenShot/Admin_dashboard.png)
+
+### Product & QR Generation
+![Product & QR Generation](ScreenShot/product_&_QR_generation.png)
+
+### Customer Dashboard
+![Customer Dashboard](ScreenShot/customer_dashboard.png)
+
+### Customer Available Rewards
+![Customer Available Rewards](ScreenShot/customer_avilable_reward.png)
+
+### Customer Profile
+![Customer Profile](ScreenShot/customer_profile.png)
+
+### QR Scan
+![QR Scan](ScreenShot/QR_scan.png)
+
 ## Documentation
 See `ASSUMPTIONS.md`, `ARCHITECTURE.md`, `AI_LOG.md`, and `tests/test-plan.md`.
